@@ -31,4 +31,6 @@
 
 ## Notes
 
+- [x] FR-012 and SC-007 cover discovery, separate Family and Children Bank destinations, mobile navigation and the return journey.
+
 - The four publication decisions in the spec require Song's input before public content can be finalised. They do not block planning or a draft build.
