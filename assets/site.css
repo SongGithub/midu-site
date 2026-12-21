@@ -12,7 +12,8 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:2rem}
 .wordmark{font-size:1.15rem;font-weight:700;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
 .wordmark-dot{color:var(--accent)}
-nav{display:flex;align-items:center;gap:2rem}nav a{font-size:.9rem;font-weight:600;text-decoration:none}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem clamp(.85rem,2vw,2rem);padding-block:.6rem}nav a{font-size:.9rem;font-weight:600;text-decoration:none}
+.wordmark{white-space:nowrap}
 .nav-login{border:1px solid var(--accent);color:var(--accent);padding:.35rem .75rem;white-space:nowrap}.nav-login:hover{background:var(--accent);color:white}
 .hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.75fr);gap:5rem;align-items:end;padding-block:7rem 7.5rem}
 .eyebrow{margin:0 0 1.5rem;color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
