@@ -1,10 +1,20 @@
 # Midu personal site
 
-A dependency-free static site for Song Jin. Project descriptions are grounded in public repositories and engineering evidence. Song should review project positioning and copy before launch.
+A static site for Song Jin using [Midu UI](https://github.com/SongGithub/midu-ui). Project descriptions are grounded in public repositories and engineering evidence. Song should review project positioning and copy before launch.
 
 ## Preview
 
-From the repository root, run `python3 -m http.server 8766`, then open `http://127.0.0.1:8766/`.
+From the repository root, run the following and open `http://127.0.0.1:8766/`.
+
+```sh
+git submodule update --init assets/midu-ui
+python3 scripts/build_site.py
+python3 -m http.server 8766 --directory dist
+```
+
+## Shared styling
+
+Every page loads `assets/midu-ui/midu.css`, which imports `tokens.css`. Change shared colours, type, spacing and component styles in [Midu UI](https://github.com/SongGithub/midu-ui#release-and-adopt-changes). Adopt a tested tag by updating the submodule pin and committing it here. The Pages workflow checks out that exact revision. Keep homepage artwork and project layouts in `assets/site.css` and Memory Bridge demo styles in `products/memory-bridge/product.css`.
 
 ## Hosting
 
