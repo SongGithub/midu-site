@@ -58,6 +58,15 @@ Song wants to add or revise a project or technical note when there is meaningful
 1. **Given** a new approved project detail, **when** Song updates the entry, **then** it appears in the selected work area and its dedicated page if one exists.
 2. **Given** no new article, **when** months pass, **then** the site still presents complete core information without a visibly stale posting schedule.
 
+### User Story 4 - Reach Children Bank from Midu (Priority P1)
+
+As a family member, I want to find Children Bank by name on the Midu homepage and return to Midu without a bookmark.
+
+**Independent test** — Start at https://www.midu.com.au/ on a phone and a desktop. Follow Children Bank, sign in if prompted and use Back to Midu.
+
+1. **Given** the main menu, **when** I choose Children Bank, **then** I reach the family portal at https://children-bank.midu.com.au/. The existing Family link still opens the separate family site.
+2. **Given** a visitor without a membership, **when** they follow the public link, **then** they must sign in with Google and have a valid invitation to join. The public menu reveals no family details.
+
 ### Edge Cases
 
 - If a project has no public repository, benchmark, or demo, the page accurately explains the available evidence and omits unavailable links.
@@ -81,6 +90,7 @@ Song wants to add or revise a project or technical note when there is meaningful
 - **FR-009**: Navigation and content MUST work on common desktop and mobile screen sizes and support keyboard use and readable text.
 - **FR-010**: The first release MUST avoid collecting visitor data beyond what is necessary for its approved contact method; any later form or analytics addition requires a documented purpose and handling decision.
 - **FR-011**: All public claims, links, and contact details MUST be verified before publication.
+- **FR-012**: The homepage MUST include a visible, keyboard-accessible Children Bank link in the main navigation. It MUST remain reachable when the menu wraps on narrow screens.
 
 ### Key Entities
 
@@ -99,6 +109,7 @@ Song wants to add or revise a project or technical note when there is meaningful
 - **SC-004**: Every published project, profile, contact, and external link passes a prelaunch accuracy check by Song; no placeholder or broken links remain.
 - **SC-005**: The core employer and business journeys can be completed on desktop and mobile screens using keyboard navigation where relevant.
 - **SC-006**: After initial publication, Song can revise a project or add a note in one focused session without altering unrelated content.
+- **SC-007**: On both desktop and mobile, one menu selection opens the family portal. One Back to Midu selection from either bank dashboard returns to the published www homepage.
 
 ## Assumptions
 
