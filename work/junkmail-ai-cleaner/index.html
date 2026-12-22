@@ -18,12 +18,12 @@
       <header class="case-header">
         <p class="eyebrow">Personal tool · 2026 · Practical AI</p>
         <h1>Junkmail AI Cleaner</h1>
-        <p class="lead">A public tool for a repetitive mail workflow: identify known spam quickly, use a local model for uncertain messages, and keep the process recoverable when classification or dependencies fail.</p>
+        <p class="lead">I built an Outlook cleaner that uses local AI to review uncertain messages. The most important design decision was what to do when the model gets it wrong.</p>
       </header>
       <div class="case-layout">
         <div class="case-content">
           <section aria-labelledby="problem-title"><h2 id="problem-title">The problem</h2><p>Reviewing an Outlook junk folder takes repeated attention. Automated deletion raises a harder question: how to reduce junk without silently losing legitimate mail.</p></section>
-          <section aria-labelledby="contribution-title"><h2 id="contribution-title">Song’s contribution</h2><p>I published the tool and its implementation. The repository combines keyword rules, Microsoft Graph access, local Ollama classification, scheduled runs, and a preflight check that stops a run if required services are unavailable.</p></section>
+          <section aria-labelledby="contribution-title"><h2 id="contribution-title">What I did</h2><p>I published the tool and its implementation. The repository combines keyword rules, Microsoft Graph access, local Ollama classification, scheduled runs, and a preflight check that stops a run if required services are unavailable.</p></section>
           <section aria-labelledby="approach-title"><h2 id="approach-title">Approach and evidence</h2><p>Known patterns take the fast path. Uncertain messages are classified locally. The documented output contract treats malformed model responses as “keep”, and Graph deletion moves mail to Deleted Items so a mistake can be recovered.</p><p>The public repository includes unit tests, model-output tests, and a labelled evaluation set. Its README states a zero-deleted-legitimate-mail gate and documents known gaps; this page does not claim a measured production result.</p></section>
           <a class="button button-primary" href="https://github.com/SongGithub/junkmail-ai-cleaner">Inspect the public repository <span aria-hidden="true">↗</span></a>
         </div>
