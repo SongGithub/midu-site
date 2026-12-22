@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1350" viewBox="0 0 2400 1350">
+  <rect width="2400" height="1350" fill="#f7f8fa"/>
+  <style>
+    .title{font:700 52px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#16202a}
+    .subtitle{font:400 24px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#586575}
+    .lane{font:700 24px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#35516b}
+    .box{fill:#fff;stroke:#8da4b8;stroke-width:3;rx:18}
+    .safe{fill:#e9f7ef;stroke:#3b9b63;stroke-width:3;rx:18}
+    .local{fill:#e9f2ff;stroke:#5386c4;stroke-width:3;rx:18}
+    .optional{fill:#fff7e3;stroke:#c28a2d;stroke-width:3;stroke-dasharray:10 8;rx:18}
+    .head{font:700 26px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#16202a}
+    .body{font:400 21px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#263746}
+    .small{font:400 18px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#526270}
+    .arrow{stroke:#536d80;stroke-width:5;fill:none;marker-end:url(#arrow)}
+    .legend{font:400 20px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#40515e}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#536d80"/></marker>
+  </defs>
+
+  <text x="90" y="90" class="title">Local-first Outlook junk-mail cleaner</text>
+  <text x="90" y="132" class="subtitle">An unattended workflow that keeps classification local and treats false positives as the primary risk</text>
+
+  <text x="90" y="205" class="lane">1 · Trigger and safety gate</text>
+  <rect x="90" y="235" width="310" height="160" class="box"/>
+  <text x="125" y="285" class="head">macOS launchd</text><text x="125" y="322" class="body">Daily 08:00 schedule</text><text x="125" y="355" class="small">run_junk_cleaner.sh</text>
+  <rect x="500" y="235" width="420" height="160" class="safe"/>
+  <text x="535" y="280" class="head">Preflight checks</text><text x="535" y="318" class="body">Config · Keychain · Graph</text><text x="535" y="350" class="body">Ollama model and inference</text>
+  <rect x="1020" y="235" width="430" height="160" class="local"/>
+  <text x="1055" y="280" class="head">Microsoft Graph</text><text x="1055" y="318" class="body">Read the first junk-mail page</text><text x="1055" y="350" class="small">Refetch after each batch</text>
+  <path d="M400 315 H500" class="arrow"/><path d="M920 315 H1020" class="arrow"/>
+
+  <text x="90" y="495" class="lane">2 · Classification and action</text>
+  <rect x="90" y="530" width="400" height="190" class="local"/>
+  <text x="125" y="580" class="head">Fast pattern matcher</text><text x="125" y="620" class="body">Known senders and patterns</text><text x="125" y="655" class="body">No model call required</text>
+  <rect x="610" y="530" width="400" height="190" class="local"/>
+  <text x="645" y="580" class="head">Local LLM classifier</text><text x="645" y="620" class="body">Ollama · qwen3:8b</text><text x="645" y="655" class="body">Ambiguous messages only</text>
+  <rect x="1130" y="530" width="400" height="190" class="safe"/>
+  <text x="1165" y="580" class="head">Safety decision</text><text x="1165" y="620" class="body">Invalid or missing verdict</text><text x="1165" y="655" class="body">defaults to KEEP</text>
+  <path d="M1235 395 V465 H290 V530" class="arrow"/><path d="M1235 395 V465 H810 V530" class="arrow"/><path d="M490 625 H610" class="arrow"/><path d="M1010 625 H1130" class="arrow"/>
+
+  <rect x="1660" y="530" width="300" height="190" class="safe"/>
+  <text x="1695" y="580" class="head">KEEP</text><text x="1695" y="620" class="body">Leave in mailbox</text><text x="1695" y="655" class="small">Unknowns are preserved</text>
+  <rect x="2050" y="530" width="300" height="190" class="safe"/>
+  <text x="2085" y="580" class="head">DELETE</text><text x="2085" y="620" class="body">Graph delete</text><text x="2085" y="655" class="small">Recoverable in Deleted Items</text>
+  <path d="M1530 625 H1660" class="arrow"/><path d="M1530 665 H2050" class="arrow"/>
+
+  <text x="90" y="820" class="lane">3 · Evidence and operations</text>
+  <rect x="90" y="855" width="470" height="170" class="box"/>
+  <text x="125" y="905" class="head">Evaluation gate</text><text x="125" y="945" class="body">Golden set across both tiers</text><text x="125" y="980" class="body">Hard gate: zero deleted ham</text>
+  <rect x="650" y="855" width="470" height="170" class="box"/>
+  <text x="685" y="905" class="head">Observability</text><text x="685" y="945" class="body">Logs · heartbeat · health log</text><text x="685" y="980" class="body">Failures exit non-zero</text>
+  <rect x="1210" y="855" width="470" height="170" class="optional"/>
+  <text x="1245" y="905" class="head">Optional learning</text><text x="1245" y="945" class="body">Track repeated spam patterns</text><text x="1245" y="980" class="body">Propose rules for review</text>
+  <rect x="1770" y="855" width="580" height="170" class="box"/>
+  <text x="1805" y="905" class="head">Privacy boundary</text><text x="1805" y="945" class="body">Mail content stays local except Microsoft Graph</text><text x="1805" y="980" class="small">Tokens remain in macOS Keychain · no secrets in repo</text>
+
+  <text x="90" y="1160" class="legend">Blue = local or external service boundary</text>
+  <text x="700" y="1160" class="legend">Green = safety and control</text>
+  <text x="1250" y="1160" class="legend">Dashed amber = optional or approval-gated</text>
+  <text x="90" y="1235" class="small">Implemented design shown above; rule creation remains opt-in and should be reviewed before enabling.</text>
+</svg>
