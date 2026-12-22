@@ -14,7 +14,7 @@ python3 -m http.server 8766 --directory dist
 
 ## Shared styling
 
-Every page loads `assets/midu-ui/midu.css`, which imports `tokens.css`. Change shared colours, type, spacing and component styles in [Midu UI](https://github.com/SongGithub/midu-ui#release-and-adopt-changes). Adopt a tested tag by updating the submodule pin and committing it here. The Pages workflow checks out that exact revision. Keep homepage artwork and project layouts in `assets/site.css` and Memory Bridge demo styles in `products/memory-bridge/product.css`.
+Every page loads `assets/midu-ui/midu.css`, which imports `tokens.css`. Change shared colours, type, spacing and component styles in [Midu UI](https://github.com/SongGithub/midu-ui#release-and-adopt-changes). Adopt a tested tag by updating the submodule pin and committing it here. The Pages workflow checks out that exact revision. Keep homepage and project layouts in `assets/site.css` and Memory Bridge demo styles in `products/memory-bridge/product.css`.
 
 ## Hosting
 
