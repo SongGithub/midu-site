@@ -7,7 +7,7 @@
 }
 
 .kb-hero h1 {
-  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-size: clamp(2rem, 4.65vw, 4.65rem);
 }
 
 .kb-hero h1 em {
@@ -17,13 +17,14 @@
 .kb-preview {
   margin: 0;
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  border-top: 3px solid var(--accent);
-  background: var(--soft);
+  border-radius: 1rem;
+  background: #112747;
+  color: white;
 }
 
 .kb-preview figcaption {
   margin-bottom: 1.75rem;
-  color: var(--muted);
+  color: #c6d8f5;
   font-size: .85rem;
 }
 
@@ -40,15 +41,15 @@
   font-size: .875rem;
 }
 
-.kb-source a {
-  color: var(--accent-dark);
+.kb-source a, .kb-preview .kb-demo-label {
+  color: var(--sun);
 }
 
 .kb-demo {
   background: var(--soft);
 }
 
-.kb-product h2 {
+.kb-product .section h2 {
   font-size: clamp(2.25rem, 4vw, 3.5rem);
 }
 
@@ -64,7 +65,7 @@
 
 .kb-steps > li {
   padding: clamp(1.25rem, 4vw, 2rem);
-  border-top: 2px solid var(--accent);
+  border-radius: 1rem;
   background: var(--paper);
   counter-increment: kb-demo;
 }
@@ -113,23 +114,150 @@
   background: var(--soft);
 }
 
-.kb-pilot .contact-form {
+.pilot-actions {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 1rem;
+}
+
+.pilot-actions .text-link {
+  padding-block: .75rem;
+}
+
+.context-layer {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.context-layer p:not(.eyebrow) {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.context-map {
   margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 1rem;
+  color: white;
+  background: #0c1931;
+  text-align: center;
 }
 
-.kb-pilot .contact-field :is(input, textarea) {
-  border-color: var(--muted);
+.context-map figcaption {
+  color: #c6d8f5;
+  font-size: .95rem;
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
 }
 
-.kb-pilot .contact-field textarea {
-  min-height: 6rem;
+.context-map fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
 }
 
-.kb-pilot .contact-field .form-hint {
-  margin-top: .5rem;
+.context-map legend {
+  margin: 0 auto .75rem;
+  font-weight: 700;
 }
 
-@media (max-width: 760px) {
+.model-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.model-options label {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  min-height: 48px;
+  margin-bottom: 2.5rem;
+  border: 1px solid #8198ba;
+  border-radius: .6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.model-options input {
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.model-options label:has(:checked) {
+  background: var(--sun);
+  color: var(--ink);
+  border-color: var(--sun);
+}
+
+.model-options label:has(:focus-visible) {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.model-options label:has(:checked)::after,
+.knowledge-node::before {
+  content: "↑" / "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--sun);
+  font: 1.8rem/2.5rem Arial, sans-serif;
+}
+
+.model-options label:has(:checked)::after { top: 100%; }
+.knowledge-node::before { bottom: 100%; }
+
+.context-node, .knowledge-node {
+  display: grid;
+  padding: .9rem;
+  border-radius: .6rem;
+  font-size: .95rem;
+}
+
+.context-map strong { font-size: 1.2rem; }
+.context-node { background: #d8e9ff; color: var(--ink); }
+.knowledge-node {
+  position: relative;
+  margin-top: 2.5rem;
+  background: #1c3559;
+}
+
+.ownership {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding-block: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.ownership h2 {
+  font-size: 1.45rem;
+  letter-spacing: -.035em;
+  margin-bottom: .75rem;
+}
+
+.ownership p, .section-heading p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.section-heading { margin-bottom: 2rem; }
+.kb-preview a:focus-visible { outline-color: white; }
+.kb-steps details p:target { outline: 2px solid var(--accent); outline-offset: .3rem; }
+.kb-steps details p { scroll-margin-top: 12rem; }
+
+@media (max-width: 850px) {
+  .context-layer,
+  .ownership,
   .kb-hero,
   .kb-steps {
     grid-template-columns: 1fr;
