@@ -5,26 +5,9 @@
   color: var(--accent-dark);
   font-size: 0.9rem;
 }
-.home .site-header {
-  position: relative;
-  height: 0;
-  background: transparent;
-}
 .hero {
-  padding-block: clamp(10rem, 13vw, 14rem) clamp(5rem, 7vw, 9rem);
-  background-color: var(--night);
-  background-image:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--night) 47%, transparent) 45%,
-      transparent 67%
-    ),
-    url(ridgeline.webp);
-  background-position: center;
-  background-size:
-    100% 100%,
-    cover;
-  background-repeat: no-repeat;
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+  background: var(--night);
   color: var(--on-dark);
 }
 .hero .eyebrow {
@@ -51,11 +34,12 @@
   color: var(--sky);
 }
 .hero .lead {
-  max-width: 495px;
+  max-width: 58ch;
   color: var(--on-dark-muted);
   font-size: 1.16rem;
 }
 .hero .lead a {
+  white-space: nowrap;
   color: var(--on-dark);
   font-weight: 700;
 }
@@ -157,7 +141,7 @@
   border-radius: var(--radius-card);
 }
 .project h3 a::before {
-  content: "↗";
+  content: "↗︎";
   position: absolute;
   top: 1.35rem;
   right: 1.35rem;
@@ -219,40 +203,29 @@
 .connect-section .button {
   margin-top: 0.8rem;
 }
-@media (min-width: 1700px) {
-  .hero {
-    background-position:
-      center,
-      center 42%;
+@media (min-width: 1000px) {
+  .hero .shell {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    column-gap: clamp(2rem, 5vw, 5rem);
   }
-}
-@media (max-width: 960px) {
-  .hero {
-    background-position: 55% center;
+  .hero .eyebrow {
+    grid-column: 1 / -1;
+  }
+  .hero h1 {
+    grid-row: span 2;
+    font-size: min(6.4vw, 5.25rem);
+    margin-bottom: 0;
   }
   .hero .lead {
-    max-width: 52%;
+    margin-bottom: 0;
   }
-}
-@media (max-width: 800px) {
-  .hero {
-    background-position: 61% center;
+  .hero-actions {
+    gap: 1.5rem;
+    margin-top: 1.5rem;
   }
 }
 @media (max-width: 700px) {
-  .hero {
-    padding-block: 11.5rem 61vw;
-    background-position: right bottom;
-    background-image:
-      linear-gradient(
-        var(--night) calc(100% - 70vw),
-        transparent calc(100% - 56vw)
-      ),
-      url(ridgeline.webp);
-    background-size:
-      100% 100%,
-      155% auto;
-  }
   .hero h1 {
     font-size: 10.7vw;
   }
